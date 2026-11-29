@@ -5,7 +5,7 @@ import { PettelIcon } from "@/components/ui/pettel-icon";
 import { write } from "@/lib/api/request";
 import { areas } from "@/lib/constants";
 import Image from "next/image";
-import { useState, type FormEvent } from "react";
+import { useEffect, useMemo, useState, type FormEvent } from "react";
 import type { SitterApplicationData } from "../types";
 import styles from "../sitter-onboarding.module.css";
 
@@ -44,6 +44,9 @@ const services = [
   },
 ];
 
+const serviceImageKeys = ["boarding", "daycare"] as const;
+type ServiceImageKey = (typeof serviceImageKeys)[number];
+
 export function SitterOnboardingWizard({ userName, userEmail, onComplete }: Props) {
   const [step, setStep] = useState(0);
   const [displayName, setDisplayName] = useState(userName);
@@ -54,6 +57,8 @@ export function SitterOnboardingWizard({ userName, userEmail, onComplete }: Prop
   const [priceBoarding, setPriceBoarding] = useState("250000");
   const [priceDaycare, setPriceDaycare] = useState("80000");
   const [selectedServices, setSelectedServices] = useState<string[]>(["boarding", "daycare"]);
+  const [serviceTitles, setServiceTitles] = useState<Partial<Record<ServiceImageKey, string>>>({});
+  const [servicePhotos, setServicePhotos] = useState<File[]>([]);
   const [applicationData, setApplicationData] = useState<SitterApplicationData>({});
   const [pendingFiles, setPendingFiles] = useState<{
     avatar?: File;
@@ -64,8 +69,21 @@ export function SitterOnboardingWizard({ userName, userEmail, onComplete }: Prop
   }>({ spacePhotos: [] });
   const [error, setError] = useState<unknown>();
   const [busy, setBusy] = useState(false);
+  const servicePhotoPreviews = useMemo(
+    () => servicePhotos.map((file) => ({ file, url: URL.createObjectURL(file) })),
+    [servicePhotos],
+  );
 
   const progress = step === 0 ? 35 : step === 1 ? 70 : 100;
+
+  useEffect(
+    () => () => servicePhotoPreviews.forEach(({ url }) => URL.revokeObjectURL(url)),
+    [servicePhotoPreviews],
+  );
+
+  function removeServicePhoto(index: number) {
+    setServicePhotos((current) => current.filter((_, photoIndex) => photoIndex !== index));
+  }
 
   function next(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -110,6 +128,13 @@ export function SitterOnboardingWizard({ userName, userEmail, onComplete }: Prop
     return Number(uploaded.data.id);
   }
 
+  async function uploadServiceImage(file: File): Promise<string> {
+    const body = new FormData();
+    body.set("file", file);
+    const uploaded = await write<{ data: { id: string } }>("post", "/api/v1/caregiver/media", body);
+    return uploaded.data.id;
+  }
+
   function toggleService(id: string) {
     if (!services.find((service) => service.id === id)?.available) return;
     setSelectedServices((current) =>
@@ -127,6 +152,10 @@ export function SitterOnboardingWizard({ userName, userEmail, onComplete }: Prop
     setBusy(true);
     setError(undefined);
     try {
+      // Media upload is protected by the CAREGIVER role, so enable it before
+      // uploading the application photos and identity documents.
+      await write("post", "/api/v1/user/roles/caregiver");
+
       const [avatarId, spaceIds, frontId, backId, certificateId] = await Promise.all([
         pendingFiles.avatar
           ? uploadPrivateImage(pendingFiles.avatar)
@@ -157,7 +186,7 @@ export function SitterOnboardingWizard({ userName, userEmail, onComplete }: Prop
           care_commitment: form.get("care_commitment") === "on",
         },
       };
-      await write("post", "/api/v1/user/roles/caregiver");
+      const servicePhotoIds = await Promise.all(servicePhotos.map(uploadServiceImage));
       await write("post", "/api/v1/caregiver/profile", {
         display_name: displayName.trim(),
         type,
@@ -170,7 +199,8 @@ export function SitterOnboardingWizard({ userName, userEmail, onComplete }: Prop
         ...(selectedServices.includes("boarding")
           ? [
               {
-                title: `Trông giữ qua đêm cùng ${displayName.trim()}`,
+                title:
+                  serviceTitles.boarding?.trim() || `Trông giữ qua đêm cùng ${displayName.trim()}`,
                 description: bio.trim(),
                 area_code: area,
                 service_type: "BOARDING",
@@ -187,7 +217,8 @@ export function SitterOnboardingWizard({ userName, userEmail, onComplete }: Prop
         ...(selectedServices.includes("daycare")
           ? [
               {
-                title: `Daycare thú cưng cùng ${displayName.trim()}`,
+                title:
+                  serviceTitles.daycare?.trim() || `Daycare thú cưng cùng ${displayName.trim()}`,
                 description: bio.trim(),
                 area_code: area,
                 service_type: "DAYCARE",
@@ -209,6 +240,14 @@ export function SitterOnboardingWizard({ userName, userEmail, onComplete }: Prop
           "/api/v1/caregiver/listings",
           listing,
         );
+        if (servicePhotoIds.length > 0) {
+          await write("put", `/api/v1/caregiver/listings/${created.data.id}/media`, {
+            media: servicePhotoIds.map((media_object_id, index) => ({
+              media_object_id,
+              sort_order: index + 1,
+            })),
+          });
+        }
         await write("post", `/api/v1/caregiver/listings/${created.data.id}/submit`, {});
       }
       onComplete();
@@ -515,6 +554,25 @@ export function SitterOnboardingWizard({ userName, userEmail, onComplete }: Prop
                     </label>
                     {service.available ? (
                       <div className={styles.servicePrice}>
+                        <label className={styles.serviceTitleField}>
+                          Tên dịch vụ hiển thị
+                          <input
+                            type="text"
+                            maxLength={120}
+                            value={
+                              serviceTitles[service.id as ServiceImageKey] ??
+                              (service.id === "boarding"
+                                ? `Trông giữ qua đêm cùng ${displayName.trim()}`
+                                : `Daycare thú cưng cùng ${displayName.trim()}`)
+                            }
+                            onChange={(event) =>
+                              setServiceTitles((current) => ({
+                                ...current,
+                                [service.id]: event.target.value,
+                              }))
+                            }
+                          />
+                        </label>
                         <label>
                           Đơn giá / {service.id === "boarding" ? "đêm" : "giờ"}
                           <input
@@ -540,6 +598,51 @@ export function SitterOnboardingWizard({ userName, userEmail, onComplete }: Prop
                   </article>
                 ))}
               </div>
+              <label className={`${styles.photoUpload} ${styles.servicePhotoUpload}`}>
+                <PettelIcon name="camera" />
+                <span>
+                  <strong>Ảnh cho trang chi tiết dịch vụ</strong>
+                  <small>
+                    JPG, PNG hoặc WEBP · tối đa 5 ảnh
+                    {servicePhotos.length > 0 && ` · Đã chọn ${servicePhotos.length}/5`}
+                  </small>
+                </span>
+                <input
+                  type="file"
+                  accept="image/png,image/jpeg,image/webp"
+                  multiple
+                  onChange={(event) => {
+                    const selectedFiles = Array.from(event.currentTarget.files ?? []);
+                    setServicePhotos((current) => [...current, ...selectedFiles].slice(0, 5));
+                    event.currentTarget.value = "";
+                  }}
+                />
+              </label>
+              {servicePhotoPreviews.length > 0 && (
+                <div className={styles.servicePhotoPreviews} aria-label="Ảnh dịch vụ đã chọn">
+                  {servicePhotoPreviews.map(({ file, url }, index) => (
+                    <div
+                      className={styles.servicePhotoPreview}
+                      key={`${file.name}-${file.lastModified}-${index}`}
+                    >
+                      <Image
+                        src={url}
+                        alt={`Xem trước ảnh dịch vụ ${index + 1}: ${file.name}`}
+                        fill
+                        sizes="100px"
+                        unoptimized
+                      />
+                      <button
+                        type="button"
+                        onClick={() => removeServicePhoto(index)}
+                        aria-label={`Bỏ ảnh ${file.name}`}
+                      >
+                        ×
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              )}
               <h3 className={styles.subHeading}>Không gian sống &amp; Tiện ích an toàn</h3>
               <div className={styles.fields}>
                 <label>
@@ -705,7 +808,8 @@ export function SitterOnboardingWizard({ userName, userEmail, onComplete }: Prop
               </div>
               <div className={styles.submitNotice}>
                 Thông tin hồ sơ và lựa chọn của bạn sẽ được lưu. Ảnh đại diện, ảnh không gian, eKYC
-                và chứng chỉ được tải lên riêng tư, không hiển thị công khai.
+                và chứng chỉ được tải lên riêng tư, không hiển thị công khai. Ảnh dịch vụ sẽ hiển
+                thị trên trang chi tiết sau khi dịch vụ được PETTEL duyệt.
               </div>
               <div className={styles.formActions}>
                 <button className={styles.backButton} type="button" onClick={() => setStep(1)}>

@@ -201,7 +201,7 @@ export function ManagedListingCard({
       {listing.status === "DRAFT" && (
         <details className={styles.photoDetails}>
           <summary>
-            <PettelIcon name="camera" /> Ảnh dịch vụ <span>{listing.media.length}/10</span>
+            <PettelIcon name="camera" /> Ảnh dịch vụ <span>{listing.media.length}/5</span>
           </summary>
           <div className={styles.photoGrid}>
             {listing.media.map((media) => (
@@ -217,7 +217,7 @@ export function ManagedListingCard({
               Thêm ảnh chất lượng tốt
               <input type="file" name="file" required accept="image/jpeg,image/png,image/webp" />
             </label>
-            <button disabled={busy || listing.media.length >= 10}>
+            <button disabled={busy || listing.media.length >= 5}>
               <PettelIcon name="plus" /> Tải ảnh
             </button>
           </form>

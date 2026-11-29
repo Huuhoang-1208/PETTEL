@@ -144,6 +144,9 @@ export function ListingFilters({
               <path d="M4 7h9m4 0h3M4 17h3m4 0h9M13 4v6M9 14v6" />
             </svg>
           </button>
+          <button className="listing-filter-apply listing-filter-apply--toolbar" type="submit">
+            Áp dụng
+          </button>
         </div>
 
         {expanded && (
@@ -371,6 +374,11 @@ export function ListingFilters({
                 </label>
               </div>
             </fieldset>
+            <div className="listing-filter-actions">
+              <button className="listing-filter-apply" type="submit">
+                Áp dụng bộ lọc
+              </button>
+            </div>
           </div>
         )}
       </form>
