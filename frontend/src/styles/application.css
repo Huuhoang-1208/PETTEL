@@ -440,6 +440,46 @@ button:disabled {
   stroke-linejoin: round;
   stroke-width: 1.7;
 }
+.listing-filter-apply {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 0 20px;
+  border: 1px solid #007b83;
+  border-radius: 12px;
+  background: #007b83;
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 750;
+  cursor: pointer;
+  transition:
+    background 160ms ease,
+    box-shadow 160ms ease,
+    transform 160ms ease;
+}
+.listing-filter-apply:hover {
+  background: #006b73;
+  box-shadow: 0 6px 16px rgba(0, 123, 131, 0.18);
+  transform: translateY(-1px);
+}
+.listing-filter-apply:focus-visible {
+  outline: 3px solid rgba(0, 123, 131, 0.26);
+  outline-offset: 2px;
+}
+.listing-filter-apply--toolbar {
+  min-height: 39px;
+  padding: 0 17px;
+  border-radius: 999px;
+}
+.listing-filter-actions {
+  display: flex;
+  grid-column: 1 / -1;
+  justify-content: flex-end;
+  padding-top: 2px;
+}
 .listing-card__demo {
   position: absolute;
   bottom: 10px;
