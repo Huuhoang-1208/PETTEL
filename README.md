@@ -8,16 +8,16 @@
 
 ## Note
 
-**Project Demo Video:**
+**Project Demo Video:** [Watch the PETTEL demo](https://youtu.be/gry7uHKLkU8)
 
 ## Product Screenshots
 
-| PETTEL homepage | Service discovery |
-| --- | --- |
+| PETTEL homepage                                           | Service discovery                                                    |
+| --------------------------------------------------------- | -------------------------------------------------------------------- |
 | ![PETTEL homepage](docs/screenshots/product/homepage.png) | ![Service discovery](docs/screenshots/product/service-discovery.png) |
 
-| Sitter service detail | Admin overview |
-| --- | --- |
+| Sitter service detail                                                        | Admin overview                                                 |
+| ---------------------------------------------------------------------------- | -------------------------------------------------------------- |
 | ![Sitter service detail](docs/screenshots/product/sitter-service-detail.png) | ![Admin overview](docs/screenshots/product/admin-overview.png) |
 
 <details>
@@ -29,30 +29,30 @@
 
 ### Mission and care principles
 
-| Our story | Care principles |
-| --- | --- |
+| Our story                                                               | Care principles                                                         |
+| ----------------------------------------------------------------------- | ----------------------------------------------------------------------- |
 | ![PETTEL mission and story](docs/screenshots/product/mission-story.png) | ![PETTEL care principles](docs/screenshots/product/care-principles.png) |
 
 ### Admin workflows
 
-| Sitter review queue | Community safety |
-| --- | --- |
+| Sitter review queue                                                      | Community safety                                                       |
+| ------------------------------------------------------------------------ | ---------------------------------------------------------------------- |
 | ![Sitter review queue](docs/screenshots/product/sitter-review-queue.png) | ![Admin safety and reports](docs/screenshots/product/admin-safety.png) |
 
 </details>
 
 ## 1. Tech Stack & Runtime Versions
 
-| Layer | Technology | Version / runtime |
-| --- | --- | --- |
-| Backend API | Laravel, PHP, Sanctum, Socialite | Laravel 13, PHP 8.3+ |
-| Admin portal | Filament | Filament 5 |
-| Database | MySQL | MySQL 8.4 |
-| Frontend web | Next.js App Router, React, TypeScript, Tailwind CSS | Next.js 16, React 19, Tailwind CSS 4, Node.js 22 recommended |
-| Cache, queue & realtime | Redis, Laravel Reverb | Redis 7, Reverb 1 |
-| API documentation | Scramble / OpenAPI | Generated from Laravel API definitions |
-| Local orchestration | Docker Compose | Docker Engine/Desktop with Compose plugin |
-| Testing & quality | PHPUnit, Pint, Larastan, Vitest, ESLint | PHPUnit 12, PHPStan via Larastan, Vitest 5 |
+| Layer                   | Technology                                          | Version / runtime                                            |
+| ----------------------- | --------------------------------------------------- | ------------------------------------------------------------ |
+| Backend API             | Laravel, PHP, Sanctum, Socialite                    | Laravel 13, PHP 8.3+                                         |
+| Admin portal            | Filament                                            | Filament 5                                                   |
+| Database                | MySQL                                               | MySQL 8.4                                                    |
+| Frontend web            | Next.js App Router, React, TypeScript, Tailwind CSS | Next.js 16, React 19, Tailwind CSS 4, Node.js 22 recommended |
+| Cache, queue & realtime | Redis, Laravel Reverb                               | Redis 7, Reverb 1                                            |
+| API documentation       | Scramble / OpenAPI                                  | Generated from Laravel API definitions                       |
+| Local orchestration     | Docker Compose                                      | Docker Engine/Desktop with Compose plugin                    |
+| Testing & quality       | PHPUnit, Pint, Larastan, Vitest, ESLint             | PHPUnit 12, PHPStan via Larastan, Vitest 5                   |
 
 ## 2. Project Structure
 
@@ -123,28 +123,28 @@ Use backend/.env.example as the backend and Compose starting point, and frontend
 
 ### 4.1 Backend and Docker Compose
 
-| Variable names | Purpose |
-| --- | --- |
-| APP_NAME, APP_ENV, APP_KEY, APP_DEBUG, APP_URL, APP_LOCALE, FRONTEND_URL | Application identity, key, environment, locale and frontend origin |
-| APP_PORT, FRONTEND_PORT | Host ports for the Laravel/Nginx endpoint and Next.js web app |
-| DB_CONNECTION, DB_HOST, DB_PORT, DB_DATABASE, DB_USERNAME, DB_PASSWORD, DB_ROOT_PASSWORD | MySQL connection and local database credentials |
-| REDIS_CLIENT, REDIS_HOST, REDIS_PORT, REDIS_PASSWORD, REDIS_QUEUE_RETRY_AFTER | Redis cache and queue connection |
-| SESSION_DRIVER, SESSION_LIFETIME, SESSION_SECURE_COOKIE, SESSION_DOMAIN, SANCTUM_STATEFUL_DOMAINS | Session and Sanctum SPA authentication settings |
-| CACHE_STORE, QUEUE_CONNECTION, BROADCAST_CONNECTION, FILESYSTEM_DISK | Cache, async work, realtime transport and file storage drivers |
-| REVERB_APP_ID, REVERB_APP_KEY, REVERB_APP_SECRET, REVERB_HOST, REVERB_PORT, REVERB_SCHEME | Laravel Reverb server configuration |
-| MAIL_MAILER, MAIL_HOST, MAIL_PORT, MAIL_USERNAME, MAIL_PASSWORD, MAIL_FROM_ADDRESS, MAIL_FROM_NAME, RESEND_API_KEY | Local Mailpit and optional outbound email provider configuration |
-| GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, GOOGLE_REDIRECT_URI | Optional Google sign-in integration |
-| PETTEL_ADMIN_EMAIL, PETTEL_ADMIN_PASSWORD, PETTEL_SUPPORT_EMAIL, PETTEL_SUPPORT_PASSWORD | Optional local staff account seeding/configuration |
-| LOG_CHANNEL, LOG_STACK, LOG_LEVEL, LOG_SLACK_WEBHOOK_URL, LOG_SLACK_LEVEL | Application logging and optional Slack log channel |
-| TELESCOPE_ENABLED | Local diagnostics access via Laravel Telescope |
-| SLOW_QUERY_ALERTS_ENABLED, SLOW_QUERY_THRESHOLD_MS, SLOW_QUERY_ALERT_COOLDOWN_SECONDS | Slow-query alert configuration |
-| SERVER_RESOURCE_ALERTS_ENABLED, SERVER_CPU_ALERT_THRESHOLD, SERVER_MEMORY_ALERT_THRESHOLD, SERVER_DISK_ALERT_THRESHOLD, SERVER_NETWORK_ALERT_BYTES_PER_MINUTE, SERVER_NETWORK_INTERFACE, SERVER_RESOURCE_ALERT_COOLDOWN_SECONDS | Server resource monitoring and alert thresholds |
+| Variable names                                                                                                                                                                                                                  | Purpose                                                            |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| APP_NAME, APP_ENV, APP_KEY, APP_DEBUG, APP_URL, APP_LOCALE, FRONTEND_URL                                                                                                                                                        | Application identity, key, environment, locale and frontend origin |
+| APP_PORT, FRONTEND_PORT                                                                                                                                                                                                         | Host ports for the Laravel/Nginx endpoint and Next.js web app      |
+| DB_CONNECTION, DB_HOST, DB_PORT, DB_DATABASE, DB_USERNAME, DB_PASSWORD, DB_ROOT_PASSWORD                                                                                                                                        | MySQL connection and local database credentials                    |
+| REDIS_CLIENT, REDIS_HOST, REDIS_PORT, REDIS_PASSWORD, REDIS_QUEUE_RETRY_AFTER                                                                                                                                                   | Redis cache and queue connection                                   |
+| SESSION_DRIVER, SESSION_LIFETIME, SESSION_SECURE_COOKIE, SESSION_DOMAIN, SANCTUM_STATEFUL_DOMAINS                                                                                                                               | Session and Sanctum SPA authentication settings                    |
+| CACHE_STORE, QUEUE_CONNECTION, BROADCAST_CONNECTION, FILESYSTEM_DISK                                                                                                                                                            | Cache, async work, realtime transport and file storage drivers     |
+| REVERB_APP_ID, REVERB_APP_KEY, REVERB_APP_SECRET, REVERB_HOST, REVERB_PORT, REVERB_SCHEME                                                                                                                                       | Laravel Reverb server configuration                                |
+| MAIL_MAILER, MAIL_HOST, MAIL_PORT, MAIL_USERNAME, MAIL_PASSWORD, MAIL_FROM_ADDRESS, MAIL_FROM_NAME, RESEND_API_KEY                                                                                                              | Local Mailpit and optional outbound email provider configuration   |
+| GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, GOOGLE_REDIRECT_URI                                                                                                                                                                     | Optional Google sign-in integration                                |
+| PETTEL_ADMIN_EMAIL, PETTEL_ADMIN_PASSWORD, PETTEL_SUPPORT_EMAIL, PETTEL_SUPPORT_PASSWORD                                                                                                                                        | Optional local staff account seeding/configuration                 |
+| LOG_CHANNEL, LOG_STACK, LOG_LEVEL, LOG_SLACK_WEBHOOK_URL, LOG_SLACK_LEVEL                                                                                                                                                       | Application logging and optional Slack log channel                 |
+| TELESCOPE_ENABLED                                                                                                                                                                                                               | Local diagnostics access via Laravel Telescope                     |
+| SLOW_QUERY_ALERTS_ENABLED, SLOW_QUERY_THRESHOLD_MS, SLOW_QUERY_ALERT_COOLDOWN_SECONDS                                                                                                                                           | Slow-query alert configuration                                     |
+| SERVER_RESOURCE_ALERTS_ENABLED, SERVER_CPU_ALERT_THRESHOLD, SERVER_MEMORY_ALERT_THRESHOLD, SERVER_DISK_ALERT_THRESHOLD, SERVER_NETWORK_ALERT_BYTES_PER_MINUTE, SERVER_NETWORK_INTERFACE, SERVER_RESOURCE_ALERT_COOLDOWN_SECONDS | Server resource monitoring and alert thresholds                    |
 
 ### 4.2 Frontend
 
-| Variable names | Purpose |
-| --- | --- |
-| NEXT_PUBLIC_API_URL | Laravel API origin used by the browser |
+| Variable names                                                               | Purpose                                         |
+| ---------------------------------------------------------------------------- | ----------------------------------------------- |
+| NEXT_PUBLIC_API_URL                                                          | Laravel API origin used by the browser          |
 | NEXT_PUBLIC_REVERB_APP_KEY, NEXT_PUBLIC_REVERB_HOST, NEXT_PUBLIC_REVERB_PORT | Public connection settings for realtime updates |
 
 ## 5. Database, Seeders, Workers & Scheduler
@@ -205,15 +205,15 @@ Coverage output is written under artifacts/coverage/. For commands inside an exi
 
 ## 8. Project Documentation & Evidence
 
-| Topic | Reference |
-| --- | --- |
-| Product documentation index | [PETTEL Documentation Index](<docs/00 — PETTEL Documentation Index.md>) |
-| Database design and ERD | [Database Design](<docs/08 — Architecture & Technical Design/database design.md>) |
-| Docker topology and deployment | [Docker Topology & Deployment Design](<docs/08 — Architecture & Technical Design/09 — Docker Topology & Deployment Design.md>) |
-| Frontend/backend integration | [Integration notes](docs/frontend-backend-integration.md) |
-| Submission checklist | [Submission checklist](docs/submission-checklist.md) |
-| Local verification report | [Submission verification](docs/submission-verification.md) |
-| Frontend route and development guide | [Frontend README](frontend/README.md) |
+| Topic                                | Reference                                                                                                                      |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
+| Product documentation index          | [PETTEL Documentation Index](<docs/00 — PETTEL Documentation Index.md>)                                                        |
+| Database design and ERD              | [Database Design](<docs/08 — Architecture & Technical Design/database design.md>)                                              |
+| Docker topology and deployment       | [Docker Topology & Deployment Design](<docs/08 — Architecture & Technical Design/09 — Docker Topology & Deployment Design.md>) |
+| Frontend/backend integration         | [Integration notes](docs/frontend-backend-integration.md)                                                                      |
+| Submission checklist                 | [Submission checklist](docs/submission-checklist.md)                                                                           |
+| Local verification report            | [Submission verification](docs/submission-verification.md)                                                                     |
+| Frontend route and development guide | [Frontend README](frontend/README.md)                                                                                          |
 
 The docs/ directory contains implementation and acceptance evidence. Refer to the linked checklist and verification report for the current evidence inventory and known limitations.
 
@@ -221,11 +221,11 @@ The docs/ directory contains implementation and acceptance evidence. Refer to th
 
 These accounts are created by DemoSeeder and all use the local-only password shown below. Do not use them in a public or production environment.
 
-| Account | Role | Password |
-| --- | --- | --- |
-| owner@example.test | Pet parent | DemoOnly123! |
+| Account                | Role                     | Password     |
+| ---------------------- | ------------------------ | ------------ |
+| owner@example.test     | Pet parent               | DemoOnly123! |
 | caregiver@example.test | Pet parent and caregiver | DemoOnly123! |
-| admin@example.test | Admin | DemoOnly123! |
+| admin@example.test     | Admin                    | DemoOnly123! |
 
 ## Nhóm phát triển
 
